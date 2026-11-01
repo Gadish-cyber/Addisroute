@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: addisroute-api
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    envVars:
+      - key: ADDISROUTE_DB_URL
+        sync: false
+      - key: ADDISROUTE_DB_USERNAME
+        sync: false
+      - key: ADDISROUTE_DB_PASSWORD
+        sync: false
+      - key: ADDISROUTE_IMPORT_API_TOKEN
+        sync: false

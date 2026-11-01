@@ -1,0 +1,14 @@
+server:
+  port: ${PORT:8080}
+
+spring:
+  datasource:
+    url: ${ADDISROUTE_DB_URL:jdbc:postgresql://localhost:5432/Addisroute}
+    username: ${ADDISROUTE_DB_USERNAME}
+    password: ${ADDISROUTE_DB_PASSWORD}
+  flyway:
+    enabled: true
+
+addisroute:
+  import:
+    api-token: ${ADDISROUTE_IMPORT_API_TOKEN:}

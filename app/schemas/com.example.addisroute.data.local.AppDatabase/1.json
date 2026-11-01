@@ -1,0 +1,703 @@
+{
+  "formatVersion": 1,
+  "database": {
+    "version": 1,
+    "identityHash": "0d98caaab635313d91c47041e5e80a16",
+    "entities": [
+      {
+        "tableName": "data_sources",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`sourceId` TEXT NOT NULL, `sourceName` TEXT NOT NULL, `sourceType` TEXT NOT NULL, `sourceReference` TEXT, `license` TEXT, `retrievedAt` INTEGER, `lastVerifiedAt` INTEGER, `notes` TEXT, PRIMARY KEY(`sourceId`))",
+        "fields": [
+          {
+            "fieldPath": "sourceId",
+            "columnName": "sourceId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sourceName",
+            "columnName": "sourceName",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sourceType",
+            "columnName": "sourceType",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sourceReference",
+            "columnName": "sourceReference",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "license",
+            "columnName": "license",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "retrievedAt",
+            "columnName": "retrievedAt",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "lastVerifiedAt",
+            "columnName": "lastVerifiedAt",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "notes",
+            "columnName": "notes",
+            "affinity": "TEXT"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "sourceId"
+          ]
+        }
+      },
+      {
+        "tableName": "stops",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`stopId` TEXT NOT NULL, `name` TEXT NOT NULL, `nameEn` TEXT, `nameAm` TEXT, `latitude` REAL, `longitude` REAL, `stopType` TEXT NOT NULL, `areaName` TEXT, `isVerified` INTEGER NOT NULL, `sourceId` TEXT NOT NULL, `lastVerifiedAt` INTEGER, `updatedAt` INTEGER, PRIMARY KEY(`stopId`), FOREIGN KEY(`sourceId`) REFERENCES `data_sources`(`sourceId`) ON UPDATE NO ACTION ON DELETE NO ACTION )",
+        "fields": [
+          {
+            "fieldPath": "stopId",
+            "columnName": "stopId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "name",
+            "columnName": "name",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "nameEn",
+            "columnName": "nameEn",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "nameAm",
+            "columnName": "nameAm",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "latitude",
+            "columnName": "latitude",
+            "affinity": "REAL"
+          },
+          {
+            "fieldPath": "longitude",
+            "columnName": "longitude",
+            "affinity": "REAL"
+          },
+          {
+            "fieldPath": "stopType",
+            "columnName": "stopType",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "areaName",
+            "columnName": "areaName",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "isVerified",
+            "columnName": "isVerified",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sourceId",
+            "columnName": "sourceId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "lastVerifiedAt",
+            "columnName": "lastVerifiedAt",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "updatedAt",
+            "columnName": "updatedAt",
+            "affinity": "INTEGER"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "stopId"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_stops_name",
+            "unique": false,
+            "columnNames": [
+              "name"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_stops_name` ON `${TABLE_NAME}` (`name`)"
+          },
+          {
+            "name": "index_stops_nameEn",
+            "unique": false,
+            "columnNames": [
+              "nameEn"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_stops_nameEn` ON `${TABLE_NAME}` (`nameEn`)"
+          },
+          {
+            "name": "index_stops_nameAm",
+            "unique": false,
+            "columnNames": [
+              "nameAm"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_stops_nameAm` ON `${TABLE_NAME}` (`nameAm`)"
+          },
+          {
+            "name": "index_stops_areaName",
+            "unique": false,
+            "columnNames": [
+              "areaName"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_stops_areaName` ON `${TABLE_NAME}` (`areaName`)"
+          },
+          {
+            "name": "index_stops_sourceId",
+            "unique": false,
+            "columnNames": [
+              "sourceId"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_stops_sourceId` ON `${TABLE_NAME}` (`sourceId`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "data_sources",
+            "onDelete": "NO ACTION",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "sourceId"
+            ],
+            "referencedColumns": [
+              "sourceId"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "transport_routes",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`routeId` TEXT NOT NULL, `routeName` TEXT NOT NULL, `routeCode` TEXT, `transportMode` TEXT NOT NULL, `direction` TEXT NOT NULL, `description` TEXT, `isVerified` INTEGER NOT NULL, `sourceId` TEXT NOT NULL, `updatedAt` INTEGER, PRIMARY KEY(`routeId`), FOREIGN KEY(`sourceId`) REFERENCES `data_sources`(`sourceId`) ON UPDATE NO ACTION ON DELETE NO ACTION )",
+        "fields": [
+          {
+            "fieldPath": "routeId",
+            "columnName": "routeId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "routeName",
+            "columnName": "routeName",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "routeCode",
+            "columnName": "routeCode",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "transportMode",
+            "columnName": "transportMode",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "direction",
+            "columnName": "direction",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "description",
+            "columnName": "description",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "isVerified",
+            "columnName": "isVerified",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sourceId",
+            "columnName": "sourceId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "updatedAt",
+            "columnName": "updatedAt",
+            "affinity": "INTEGER"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "routeId"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_transport_routes_routeCode",
+            "unique": false,
+            "columnNames": [
+              "routeCode"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_transport_routes_routeCode` ON `${TABLE_NAME}` (`routeCode`)"
+          },
+          {
+            "name": "index_transport_routes_transportMode",
+            "unique": false,
+            "columnNames": [
+              "transportMode"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_transport_routes_transportMode` ON `${TABLE_NAME}` (`transportMode`)"
+          },
+          {
+            "name": "index_transport_routes_sourceId",
+            "unique": false,
+            "columnNames": [
+              "sourceId"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_transport_routes_sourceId` ON `${TABLE_NAME}` (`sourceId`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "data_sources",
+            "onDelete": "NO ACTION",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "sourceId"
+            ],
+            "referencedColumns": [
+              "sourceId"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "route_stops",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`routeId` TEXT NOT NULL, `stopId` TEXT NOT NULL, `sequenceNumber` INTEGER NOT NULL, PRIMARY KEY(`routeId`, `sequenceNumber`), FOREIGN KEY(`routeId`) REFERENCES `transport_routes`(`routeId`) ON UPDATE NO ACTION ON DELETE CASCADE , FOREIGN KEY(`stopId`) REFERENCES `stops`(`stopId`) ON UPDATE NO ACTION ON DELETE NO ACTION )",
+        "fields": [
+          {
+            "fieldPath": "routeId",
+            "columnName": "routeId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "stopId",
+            "columnName": "stopId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sequenceNumber",
+            "columnName": "sequenceNumber",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "routeId",
+            "sequenceNumber"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_route_stops_stopId",
+            "unique": false,
+            "columnNames": [
+              "stopId"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_route_stops_stopId` ON `${TABLE_NAME}` (`stopId`)"
+          },
+          {
+            "name": "index_route_stops_routeId_stopId",
+            "unique": false,
+            "columnNames": [
+              "routeId",
+              "stopId"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_route_stops_routeId_stopId` ON `${TABLE_NAME}` (`routeId`, `stopId`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "transport_routes",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "routeId"
+            ],
+            "referencedColumns": [
+              "routeId"
+            ]
+          },
+          {
+            "table": "stops",
+            "onDelete": "NO ACTION",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "stopId"
+            ],
+            "referencedColumns": [
+              "stopId"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "fare_rules",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`fareRuleId` TEXT NOT NULL, `transportMode` TEXT NOT NULL, `routeId` TEXT, `calculationMethod` TEXT NOT NULL, `baseFareMinor` INTEGER, `currencyCode` TEXT, `parameters` TEXT, `sourceId` TEXT NOT NULL, `effectiveFrom` INTEGER NOT NULL, `effectiveUntil` INTEGER, `isVerified` INTEGER NOT NULL, `updatedAt` INTEGER, PRIMARY KEY(`fareRuleId`), FOREIGN KEY(`routeId`) REFERENCES `transport_routes`(`routeId`) ON UPDATE NO ACTION ON DELETE NO ACTION , FOREIGN KEY(`sourceId`) REFERENCES `data_sources`(`sourceId`) ON UPDATE NO ACTION ON DELETE NO ACTION )",
+        "fields": [
+          {
+            "fieldPath": "fareRuleId",
+            "columnName": "fareRuleId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "transportMode",
+            "columnName": "transportMode",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "routeId",
+            "columnName": "routeId",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "calculationMethod",
+            "columnName": "calculationMethod",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "baseFareMinor",
+            "columnName": "baseFareMinor",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "currencyCode",
+            "columnName": "currencyCode",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "parameters",
+            "columnName": "parameters",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "sourceId",
+            "columnName": "sourceId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "effectiveFrom",
+            "columnName": "effectiveFrom",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "effectiveUntil",
+            "columnName": "effectiveUntil",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "isVerified",
+            "columnName": "isVerified",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "updatedAt",
+            "columnName": "updatedAt",
+            "affinity": "INTEGER"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "fareRuleId"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_fare_rules_transportMode",
+            "unique": false,
+            "columnNames": [
+              "transportMode"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_fare_rules_transportMode` ON `${TABLE_NAME}` (`transportMode`)"
+          },
+          {
+            "name": "index_fare_rules_routeId",
+            "unique": false,
+            "columnNames": [
+              "routeId"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_fare_rules_routeId` ON `${TABLE_NAME}` (`routeId`)"
+          },
+          {
+            "name": "index_fare_rules_sourceId",
+            "unique": false,
+            "columnNames": [
+              "sourceId"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_fare_rules_sourceId` ON `${TABLE_NAME}` (`sourceId`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "transport_routes",
+            "onDelete": "NO ACTION",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "routeId"
+            ],
+            "referencedColumns": [
+              "routeId"
+            ]
+          },
+          {
+            "table": "data_sources",
+            "onDelete": "NO ACTION",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "sourceId"
+            ],
+            "referencedColumns": [
+              "sourceId"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "saved_routes",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`savedRouteId` TEXT NOT NULL, `displayName` TEXT NOT NULL, `originStopId` TEXT NOT NULL, `destinationStopId` TEXT NOT NULL, `preferredRouteId` TEXT, `createdAt` INTEGER NOT NULL, `updatedAt` INTEGER NOT NULL, PRIMARY KEY(`savedRouteId`), FOREIGN KEY(`originStopId`) REFERENCES `stops`(`stopId`) ON UPDATE NO ACTION ON DELETE NO ACTION , FOREIGN KEY(`destinationStopId`) REFERENCES `stops`(`stopId`) ON UPDATE NO ACTION ON DELETE NO ACTION )",
+        "fields": [
+          {
+            "fieldPath": "savedRouteId",
+            "columnName": "savedRouteId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "displayName",
+            "columnName": "displayName",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "originStopId",
+            "columnName": "originStopId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "destinationStopId",
+            "columnName": "destinationStopId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "preferredRouteId",
+            "columnName": "preferredRouteId",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "createdAt",
+            "columnName": "createdAt",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "updatedAt",
+            "columnName": "updatedAt",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "savedRouteId"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_saved_routes_originStopId",
+            "unique": false,
+            "columnNames": [
+              "originStopId"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_saved_routes_originStopId` ON `${TABLE_NAME}` (`originStopId`)"
+          },
+          {
+            "name": "index_saved_routes_destinationStopId",
+            "unique": false,
+            "columnNames": [
+              "destinationStopId"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_saved_routes_destinationStopId` ON `${TABLE_NAME}` (`destinationStopId`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "stops",
+            "onDelete": "NO ACTION",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "originStopId"
+            ],
+            "referencedColumns": [
+              "stopId"
+            ]
+          },
+          {
+            "table": "stops",
+            "onDelete": "NO ACTION",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "destinationStopId"
+            ],
+            "referencedColumns": [
+              "stopId"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "recent_searches",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`searchId` TEXT NOT NULL, `originStopId` TEXT NOT NULL, `destinationStopId` TEXT NOT NULL, `searchedAt` INTEGER NOT NULL, PRIMARY KEY(`searchId`), FOREIGN KEY(`originStopId`) REFERENCES `stops`(`stopId`) ON UPDATE NO ACTION ON DELETE NO ACTION , FOREIGN KEY(`destinationStopId`) REFERENCES `stops`(`stopId`) ON UPDATE NO ACTION ON DELETE NO ACTION )",
+        "fields": [
+          {
+            "fieldPath": "searchId",
+            "columnName": "searchId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "originStopId",
+            "columnName": "originStopId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "destinationStopId",
+            "columnName": "destinationStopId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "searchedAt",
+            "columnName": "searchedAt",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "searchId"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_recent_searches_originStopId",
+            "unique": false,
+            "columnNames": [
+              "originStopId"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_recent_searches_originStopId` ON `${TABLE_NAME}` (`originStopId`)"
+          },
+          {
+            "name": "index_recent_searches_destinationStopId",
+            "unique": false,
+            "columnNames": [
+              "destinationStopId"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_recent_searches_destinationStopId` ON `${TABLE_NAME}` (`destinationStopId`)"
+          },
+          {
+            "name": "index_recent_searches_searchedAt",
+            "unique": false,
+            "columnNames": [
+              "searchedAt"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_recent_searches_searchedAt` ON `${TABLE_NAME}` (`searchedAt`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "stops",
+            "onDelete": "NO ACTION",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "originStopId"
+            ],
+            "referencedColumns": [
+              "stopId"
+            ]
+          },
+          {
+            "table": "stops",
+            "onDelete": "NO ACTION",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "destinationStopId"
+            ],
+            "referencedColumns": [
+              "stopId"
+            ]
+          }
+        ]
+      }
+    ],
+    "setupQueries": [
+      "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '0d98caaab635313d91c47041e5e80a16')"
+    ]
+  }
+}
