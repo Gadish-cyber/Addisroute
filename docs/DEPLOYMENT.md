@@ -14,9 +14,9 @@ verified, properly licensed source.
 
 ## 2. Connect the source repository to Render
 
-Render deploys this blueprint from a Git repository. This workspace currently has no Git repository,
-so first create or use a private GitHub repository and push the project to it. Do not include
-database passwords, import tokens, `.env` files, or Neon connection strings in that repository.
+Render deploys this blueprint from a Git repository. Connect the private GitHub repository containing
+this project. Do not include database passwords, import tokens, `.env` files, or Neon connection
+strings in the repository.
 
 In Render, choose **New → Blueprint**, select the repository, and apply `render.yaml`. The blueprint
 creates the `addisroute-api` web service and asks for its four secret environment variables:
@@ -32,7 +32,7 @@ Use the hostname and database name shown by Neon. Keep `sslmode=require` in the 
 the import token locally in PowerShell, for example:
 
 ```powershell
-[Convert]::ToHexString([Security.Cryptography.RandomNumberGenerator]::GetBytes(32))
+[guid]::NewGuid().ToString("N") + [guid]::NewGuid().ToString("N")
 ```
 
 Paste it directly into Render's secret environment-variable field. Do not send it in chat or commit
